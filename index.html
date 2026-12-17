@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>双界游廊 · Dual Realms Arcade</title>
+    <meta
+      name="description"
+      content="《双界游廊 · DUAL REALMS》——东方手绘志怪弹幕割草《灵契·百鬼夜行》与 2.5D 硬表面赛博机甲动作《零界超频 · NEON OVERCLOCK》双联展映大厅，PC 键鼠与手机触屏免安装秒开。"
+    />
+    <meta name="theme-color" content="#070810" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="双界游廊 · Dual Realms Arcade" />
+    <meta
+      property="og:description"
+      content="Two Roguelite Bullet-Heaven Worlds Collide: 《灵契·百鬼夜行 SPIRIT PACT》 × 《零界超频 NEON OVERCLOCK》. Instant WebGL 60FPS Browser Play."
+    />
+    <meta property="og:image" content="./art/sp-combat.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="双界游廊 · Dual Realms Arcade" />
+    <meta
+      name="twitter:description"
+      content="Interactive Split-Realm Roguelite Action Portal: Spirit Pact: Night Parade × Neon Overclock."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="portal-shell" class="portal-shell" data-focus="none" data-lang="zh">
+      <!-- Compact Editorial Masthead -->
+      <header class="masthead" role="banner">
+        <div class="masthead-brand">
+          <div class="brand-crest" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M5 4 H17 V32 H5 L2 29 V7 Z" fill="#1d0d13" stroke="#d8ab54" stroke-width="1.4" />
+              <path d="M8 12 H15 M9 15.5 H14 M10.2 12 V25 M13 15.5 V25" stroke="#d8ab54" stroke-width="1.4" />
+              <path d="M19 4 H31 L34 7 V29 L31 32 H19 Z" fill="#061326" stroke="#00f0ff" stroke-width="1.4" />
+              <polygon points="26,10.5 31,15.5 31,20.5 26,25.5 21.5,21 21.5,15" stroke="#00f0ff" stroke-width="1.4" />
+              <circle cx="26.2" cy="18" r="2" fill="#ffb02e" />
+              <line x1="18" y1="2" x2="18" y2="34" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.9" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-title">
+              <span class="brand-zh">双界游廊</span>
+              <span class="brand-sep" aria-hidden="true">//</span>
+              <span class="brand-en">DUAL REALMS</span>
+            </div>
+            <div class="brand-sub" data-i18n="mastheadSub">
+              ROGUELITE ACTION ARCHIVE // 双界弹幕动作典藏
+            </div>
+          </div>
+        </div>
+
+        <div class="masthead-controls">
+          <div class="telemetry-strip" aria-label="Runtime capabilities">
+            <span class="telemetry-pill pill-dual">
+              <span class="pill-dot dot-live" aria-hidden="true"></span>
+              <span data-i18n="badgeFps">WebGL 60FPS</span>
+            </span>
+            <span class="telemetry-pill">
+              <span data-i18n="badgeInput">PC 键鼠 + 手机触屏直玩</span>
+            </span>
+            <span class="telemetry-pill pill-accent">
+              <span data-i18n="badgeInstant">免安装秒开</span>
+            </span>
+          </div>
+
+          <button
+            id="lang-toggle"
+            class="lang-toggle"
+            type="button"
+            aria-label="切换语言 / Toggle Chinese and English"
+          >
+            <span class="lang-opt" data-lang-opt="zh">中文</span>
+            <span class="lang-slash">/</span>
+            <span class="lang-opt" data-lang-opt="en">EN</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Interactive Split-Realm Stage -->
+      <main class="realms-stage" role="main">
+        <!-- REALM 01: SPIRIT PACT -->
+        <article
+          id="realm-spirit"
+          class="realm-panel realm-spirit"
+          data-realm="spirit"
+          data-href="https://huoliren2010.github.io/spirit-pact/"
+        >
+          <canvas id="canvas-spirit" class="realm-canvas" aria-hidden="true"></canvas>
+
+          <!-- Traditional Double-Hairline Gilded Lacquer Frame & Corner Fretwork -->
+          <div class="shrine-frame" aria-hidden="true">
+            <span class="shrine-corner sc-tl"></span>
+            <span class="shrine-corner sc-tr"></span>
+            <span class="shrine-corner sc-bl"></span>
+            <span class="shrine-corner sc-br"></span>
+          </div>
+
+          <div class="realm-inner">
+            <!-- Top Editorial Identity -->
+            <header class="realm-header">
+              <div class="realm-eyebrow">
+                <span class="realm-index" data-i18n="spRealmCode">REALM 01 // 东方妖绘卷</span>
+                <span class="realm-engine" data-i18n="spEngineTag">PIXI.JS 8 · 2D 手绘序列帧</span>
+              </div>
+              <div class="realm-title-group">
+                <h1 class="realm-title" data-i18n="spTitle">灵契·百鬼夜行</h1>
+                <p class="realm-subtitle" data-i18n="spSubtitle">SPIRIT PACT : NIGHT PARADE</p>
+              </div>
+              <p class="realm-hook" data-i18n="spHook">
+                朱漆神龛灯火摇曳，结契巫女、浪人与九尾妖狐于百鬼夜潮中破阵斩厄。
+              </p>
+            </header>
+
+            <!-- Center Showcase: Trio of Spirit Contractors + Authentic Combat Glimpse -->
+            <div class="realm-showcase">
+              <div class="hero-trio-stage spirit-trio-stage">
+                <div class="pedestal-aura spirit-pedestal" aria-hidden="true"></div>
+                <div class="trio-figures">
+                  <figure class="hero-figure fig-flank fig-left">
+                    <img
+                      src="./art/sp-yoruha.webp"
+                      alt="夜刃 Yoruha"
+                      width="308"
+                      height="535"
+                      decoding="async"
+                    />
+                  </figure>
+                  <figure class="hero-figure fig-lead">
+                    <img
+                      src="./art/sp-feiyin.webp"
+                      alt="绯音 Feiyin"
+                      width="308"
+                      height="535"
+                      decoding="async"
+                    />
+                  </figure>
+                  <figure class="hero-figure fig-flank fig-right">
+                    <img
+                      src="./art/sp-aoko.webp"
+                      alt="青狐 Aoko"
+                      width="308"
+                      height="535"
+                      decoding="async"
+                    />
+                  </figure>
+                </div>
+                <div class="roster-ribbon spirit-roster">
+                  <span data-i18n="spHero1">夜刃 · 浪人</span>
+                  <i aria-hidden="true">◆</i>
+                  <span class="lead-tag" data-i18n="spHero2">绯音 · 巫女</span>
+                  <i aria-hidden="true">◆</i>
+                  <span data-i18n="spHero3">青狐 · 妖狐</span>
+                </div>
+              </div>
+
+              <div class="combat-deck">
+                <div class="combat-glimpse spirit-glimpse">
+                  <div class="glimpse-badge">
+                    <span class="glimpse-dot"></span>
+                    <span data-i18n="spGlimpseTag">实机夜战 // LIVE HORDE</span>
+                  </div>
+                  <img
+                    src="./art/sp-combat.webp"
+                    alt="灵契·百鬼夜行 实机战斗画面"
+                    width="600"
+                    height="240"
+                    decoding="async"
+                  />
+                  <div class="glimpse-caption" data-i18n="spGlimpseCaption">
+                    百鬼合围 · 绯色预警与灵符狐火交织
+                  </div>
+                </div>
+
+                <div class="mini-metrics spirit-metrics">
+                  <div class="metric-cell">
+                    <span class="m-label" data-i18n="spStat1Label">契约角色</span>
+                    <strong class="m-val" data-i18n="spStat1Val">3 豪杰</strong>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="m-label" data-i18n="spStat2Label">终局夜潮</span>
+                    <strong class="m-val" data-i18n="spStat2Val">10 MIN</strong>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="m-label" data-i18n="spStat3Label">核心身法</span>
+                    <strong class="m-val" data-i18n="spStat3Val">0.6s 完闪</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature Chips (2x2 Architectural Plaque Grid) -->
+            <ul class="feature-grid spirit-features" aria-label="灵契·百鬼夜行 核心特色">
+              <li class="feature-chip">
+                <span class="chip-mark" aria-hidden="true">◈</span>
+                <span data-i18n="spChip1">东方志怪 · 2D 手绘弹幕割草</span>
+              </li>
+              <li class="feature-chip">
+                <span class="chip-mark" aria-hidden="true">◈</span>
+                <span data-i18n="spChip2">绯音 / 夜刃 / 青狐 · 双分支武器进化</span>
+              </li>
+              <li class="feature-chip">
+                <span class="chip-mark" aria-hidden="true">◈</span>
+                <span data-i18n="spChip3">0.6s 完闪子弹时间 · 神社永久供奉</span>
+              </li>
+              <li class="feature-chip">
+                <span class="chip-mark" aria-hidden="true">◈</span>
+                <span data-i18n="spChip4">10 分钟百鬼夜潮终局首领战</span>
+              </li>
+            </ul>
+
+            <!-- Signature Burnished-Gold & Vermilion Lacquer Action Plaque -->
+            <div class="cta-row">
+              <a
+                id="cta-spirit"
+                class="cta-plaque cta-spirit"
+                href="https://huoliren2010.github.io/spirit-pact/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="cta-main">
+                  <span class="cta-seal" aria-hidden="true">契</span>
+                  <span class="cta-label" data-i18n="spCtaLabel">踏入百鬼夜行 →</span>
+                </span>
+                <span class="cta-url" data-i18n="spCtaSub">huoliren2010.github.io/spirit-pact</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- LUMINOUS DIMENSIONAL SEAM & EMBLEM -->
+        <div class="dimensional-seam" aria-hidden="true">
+          <div class="seam-beam"></div>
+          <div class="seam-emblem">
+            <span class="emblem-top" data-i18n="dualityTop">双界</span>
+            <span class="emblem-rule"></span>
+            <span class="emblem-bot" data-i18n="dualityBottom">DUALITY</span>
+          </div>
+        </div>
+
+        <!-- REALM 02: NEON OVERCLOCK -->
+        <article
+          id="realm-neon"
+          class="realm-panel realm-neon"
+          data-realm="neon"
+          data-href="https://huoliren2010.github.io/neon-overclock/"
+        >
+          <canvas id="canvas-neon" class="realm-canvas" aria-hidden="true"></canvas>
+
+          <!-- 8px Chamfered Octagonal Vector Border Overlay -->
+          <div class="cyber-frame" aria-hidden="true">
+            <span class="cyber-tick ct-tl"></span>
+            <span class="cyber-tick ct-tr"></span>
+            <span class="cyber-tick ct-bl"></span>
+            <span class="cyber-tick ct-br"></span>
+          </div>
+
+          <div class="realm-inner">
+            <!-- Top Tactical Telemetry Identity -->
+            <header class="realm-header">
+              <div class="realm-eyebrow">
+                <span class="realm-index" data-i18n="noRealmCode">REALM 02 // 神经超频协议</span>
+                <span class="realm-engine" data-i18n="noEngineTag">SCULTA × THREE.JS · 2.5D 硬表面</span>
+              </div>
+              <div class="realm-title-group">
+                <h2 class="realm-title" data-i18n="noTitle">零界超频</h2>
+                <p class="realm-subtitle" data-i18n="noSubtitle">NEON OVERCLOCK // SECTOR-00</p>
+              </div>
+              <p class="realm-hook" data-i18n="noHook">
+                黑曜矩阵算力过载，驾驭硬表面战术机甲以次元裂斩与棱镜轨道炮肃清蜂群。
+              </p>
+            </header>
+
+            <!-- Center Showcase: Trio of 3D Sculta Strikers + Authentic 3D Combat Glimpse -->
+            <div class="realm-showcase">
+              <div class="hero-trio-stage neon-trio-stage">
+                <div class="pedestal-aura neon-pedestal" aria-hidden="true"></div>
+                <div class="trio-figures">
+                  <figure class="hero-figure fig-flank fig-left">
+                    <img
+                      src="./art/no-striker-prism.png"
+                      alt="棱镜·天穹 PRISM-AEGIS"
+                      width="420"
+                      height="480"
+                      decoding="async"
+                    />
+                  </figure>
+                  <figure class="hero-figure fig-lead">
+                    <img
+                      src="./art/no-striker-zero.png"
+                      alt="零式·脉冲 ZERO-PULSE"
+                      width="420"
+                      height="480"
+                      decoding="async"
+                    />
+                  </figure>
+                  <figure class="hero-figure fig-flank fig-right">
+                    <img
+                      src="./art/no-striker-specter.png"
+                      alt="幽影·蜂群 SPECTER-SWARM"
+                      width="420"
+                      height="480"
+                      decoding="async"
+                    />
+                  </figure>
+                </div>
+                <div class="roster-ribbon neon-roster">
+                  <span data-i18n="noHero1">棱镜·天穹</span>
+                  <i aria-hidden="true">//</i>
+                  <span class="lead-tag" data-i18n="noHero2">零式·脉冲</span>
+                  <i aria-hidden="true">//</i>
+                  <span data-i18n="noHero3">幽影·蜂群</span>
+                </div>
+              </div>
+
+              <div class="combat-deck">
+                <div class="combat-glimpse neon-glimpse">
+                  <div class="glimpse-badge">
+                    <span class="glimpse-dot"></span>
+                    <span data-i18n="noGlimpseTag">实机超频 // OVERCLOCK 3D</span>
+                  </div>
+                  <img
+                    src="./art/no-combat.webp"
+                    alt="零界超频 NEON OVERCLOCK 3D 实机战斗画面"
+                    width="600"
+                    height="240"
+                    decoding="async"
+                  />
+                  <div class="glimpse-caption" data-i18n="noGlimpseCaption">
+                    六角矩阵 · 离子弧刃与光谱折射网齐射
+                  </div>
+                </div>
+
+                <div class="mini-metrics neon-metrics">
+                  <div class="metric-cell">
+                    <span class="m-label" data-i18n="noStat1Label">战术机甲</span>
+                    <strong class="m-val" data-i18n="noStat1Val">3 机体</strong>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="m-label" data-i18n="noStat2Label">武装进化</span>
+                    <strong class="m-val" data-i18n="noStat2Val">4×8 路线</strong>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="m-label" data-i18n="noStat3Label">高压敌群</span>
+                    <strong class="m-val" data-i18n="noStat3Val">11 机种</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature Chips (2x2 Chamfered Tactical Grid) -->
+            <ul class="feature-grid neon-features" aria-label="零界超频 核心特色">
+              <li class="feature-chip">
+                <span class="chip-mark" aria-hidden="true">▸</span>
+                <span data-i18n="noChip1">极简赛博 · Sculta×Three.js 2.5D 割草</span>
+              </li>
+              <li class="feature-chip">
+                <span class="chip-mark" aria-hidden="true">▸</span>
+                <span data-i18n="noChip2">高对比硬表面 3D 机甲 · HDR 体积流光</span>
+              </li>
+              <li class="feature-chip">
+                <span class="chip-mark" aria-hidden="true">▸</span>
+                <span data-i18n="noChip3">4 主武 × 8 进化 + 真实 3D 演武卡</span>
+              </li>
+              <li class="feature-chip">
+                <span class="chip-mark" aria-hidden="true">▸</span>
+                <span data-i18n="noChip4">11 种机甲敌群 · 动态高压潮汐</span>
+              </li>
+            </ul>
+
+            <!-- Signature 8px Chamfered Electric-Cyan Tactical Action Plaque -->
+            <div class="cta-row">
+              <a
+                id="cta-neon"
+                class="cta-plaque cta-neon"
+                href="https://huoliren2010.github.io/neon-overclock/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="cta-main">
+                  <span class="cta-seal" aria-hidden="true">02</span>
+                  <span class="cta-label" data-i18n="noCtaLabel">启动零界超频 →</span>
+                </span>
+                <span class="cta-url" data-i18n="noCtaSub">huoliren2010.github.io/neon-overclock</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

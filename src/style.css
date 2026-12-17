@@ -1,0 +1,1459 @@
+:root {
+  /* Editorial Palette — Realm 01: Nocturnal Shrine Lacquer & Burnished Gold */
+  --sp-bg-0: #0d070e;
+  --sp-bg-1: #180b11;
+  --sp-bg-2: #221015;
+  --sp-gold: #d8ab54;
+  --sp-gold-bright: #f2cf83;
+  --sp-gold-dim: rgba(216, 171, 84, 0.34);
+  --sp-vermilion: #c9382e;
+  --sp-vermilion-glow: rgba(201, 56, 46, 0.42);
+  --sp-ivory: #f6ecd9;
+  --sp-muted: #cbb9a4;
+
+  /* Editorial Palette — Realm 02: Obsidian Cyber-Matrix & Electric Cyan */
+  --no-bg-0: #040710;
+  --no-bg-1: #061020;
+  --no-bg-2: #07162a;
+  --no-cyan: #00f0ff;
+  --no-cyan-dim: rgba(0, 240, 255, 0.32);
+  --no-amber: #ffb02e;
+  --no-ice: #e8f8ff;
+  --no-muted: #93b4cc;
+
+  /* Typography Stacks (Zero Generic Inter/Roboto Slop) */
+  --font-serif-sp: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC",
+    "Hiragino Mincho ProN", "Yu Mincho", Baskerville, Georgia, serif;
+  --font-sans-clean: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI",
+    "Helvetica Neue", sans-serif;
+  --font-mono-no: "SF Mono", "JetBrains Mono", "Menlo", "Consolas", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: rgba(216, 171, 84, 0.32);
+  color: #fff8eb;
+}
+
+.realm-neon ::selection {
+  background: rgba(0, 240, 255, 0.28);
+  color: #e8ffff;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background: #06060c;
+  color: #f3eee6;
+  font-family: var(--font-sans-clean);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom Sleek Scrollbar for Mobile / Short Windows */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #070810;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b6a2f, #116a7a);
+  border-radius: 2px;
+}
+
+.portal-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 22% 50%, rgba(168, 56, 44, 0.12), transparent 52%),
+    radial-gradient(circle at 78% 50%, rgba(0, 210, 255, 0.11), transparent 52%),
+    #06060c;
+}
+
+/* Desktop Single-Viewport Lock (1280x720+) */
+@media (min-width: 960px) and (min-height: 650px) {
+  .portal-shell {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+/* =========================================================
+   TOP MASTHEAD & UTILITY HEADER
+   ========================================================= */
+.masthead {
+  flex: 0 0 auto;
+  height: 52px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: linear-gradient(90deg, rgba(19, 9, 15, 0.96) 0%, rgba(9, 11, 20, 0.96) 50%, rgba(5, 13, 26, 0.96) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  position: relative;
+  z-index: 30;
+}
+
+.masthead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(201, 56, 46, 0.45) 0%,
+    rgba(216, 171, 84, 0.75) 46%,
+    #ffffff 50%,
+    rgba(0, 240, 255, 0.75) 54%,
+    rgba(255, 176, 46, 0.45) 100%
+  );
+  pointer-events: none;
+}
+
+.masthead-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.brand-crest {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  filter: drop-shadow(0 0 8px rgba(216, 171, 84, 0.25)) drop-shadow(0 0 8px rgba(0, 240, 255, 0.2));
+}
+
+.brand-crest svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.brand-title {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.brand-zh {
+  font-family: var(--font-serif-sp);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: var(--sp-ivory);
+}
+
+.brand-sep {
+  font-family: var(--font-mono-no);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.brand-en {
+  font-family: var(--font-mono-no);
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.16em;
+  background: linear-gradient(90deg, var(--sp-gold-bright), #ffffff 48%, var(--no-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-sub {
+  font-family: var(--font-mono-no);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: rgba(226, 224, 232, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.masthead-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.telemetry-strip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.telemetry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  font-family: var(--font-mono-no);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(235, 241, 248, 0.86);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+  white-space: nowrap;
+}
+
+.telemetry-pill.pill-dual {
+  border-color: rgba(0, 240, 255, 0.34);
+  background: linear-gradient(90deg, rgba(216, 171, 84, 0.1), rgba(0, 240, 255, 0.1));
+}
+
+.telemetry-pill.pill-accent {
+  border-color: rgba(216, 171, 84, 0.38);
+  color: var(--sp-gold-bright);
+}
+
+.pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2affb2;
+  box-shadow: 0 0 8px #2affb2;
+}
+
+.lang-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  cursor: pointer;
+  background: linear-gradient(135deg, rgba(216, 171, 84, 0.14), rgba(0, 240, 255, 0.14));
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.65);
+  font-family: var(--font-mono-no);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.lang-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.22);
+}
+
+.lang-toggle:active {
+  transform: translateY(1px);
+}
+
+.lang-toggle:focus-visible {
+  outline: 2px solid var(--no-cyan);
+  outline-offset: 2px;
+}
+
+.portal-shell[data-lang="zh"] .lang-opt[data-lang-opt="zh"] {
+  color: var(--sp-gold-bright);
+  text-shadow: 0 0 8px rgba(216, 171, 84, 0.45);
+}
+
+.portal-shell[data-lang="en"] .lang-opt[data-lang-opt="en"] {
+  color: var(--no-cyan);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+}
+
+.lang-slash {
+  opacity: 0.42;
+}
+
+/* =========================================================
+   SPLIT-REALM INTERACTIVE STAGE
+   ========================================================= */
+.realms-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 10px 12px 12px;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  position: relative;
+}
+
+.realm-panel {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    flex 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.42s ease,
+    box-shadow 0.45s ease;
+}
+
+@media (min-width: 960px) {
+  .portal-shell[data-focus="spirit"] .realm-spirit {
+    flex: 1.24 1 0%;
+  }
+  .portal-shell[data-focus="spirit"] .realm-neon {
+    flex: 0.86 1 0%;
+    filter: brightness(0.86) saturate(0.92);
+  }
+  .portal-shell[data-focus="neon"] .realm-neon {
+    flex: 1.24 1 0%;
+  }
+  .portal-shell[data-focus="neon"] .realm-spirit {
+    flex: 0.86 1 0%;
+    filter: brightness(0.86) saturate(0.92);
+  }
+}
+
+.realm-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.realm-inner {
+  position: relative;
+  z-index: 4;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* =========================================================
+   LUMINOUS CENTRAL DIMENSIONAL SEAM (VS // DUALITY)
+   ========================================================= */
+.dimensional-seam {
+  flex: 0 0 16px;
+  position: relative;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.seam-beam {
+  width: 2px;
+  height: 96%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    #d8ab54 18%,
+    #ffffff 50%,
+    #00f0ff 82%,
+    transparent 100%
+  );
+  box-shadow:
+    -3px 0 12px rgba(216, 171, 84, 0.55),
+    3px 0 12px rgba(0, 240, 255, 0.55),
+    0 0 6px rgba(255, 255, 255, 0.8);
+}
+
+.seam-emblem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: linear-gradient(135deg, #1b0c12 0%, #090d18 50%, #06182c 100%);
+  clip-path: polygon(50% 0%, 93% 22%, 93% 78%, 50% 100%, 7% 78%, 7% 22%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+}
+
+.seam-emblem::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  clip-path: polygon(50% 0%, 93% 22%, 93% 78%, 50% 100%, 7% 78%, 7% 22%);
+  background: linear-gradient(135deg, #d8ab54 0%, rgba(255, 255, 255, 0.85) 50%, #00f0ff 100%);
+  z-index: -2;
+}
+
+.seam-emblem::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  clip-path: polygon(50% 0%, 93% 22%, 93% 78%, 50% 100%, 7% 78%, 7% 22%);
+  background: linear-gradient(135deg, #1b0c12 0%, #0a0c16 50%, #051528 100%);
+  z-index: -1;
+}
+
+.emblem-top {
+  font-family: var(--font-serif-sp);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--sp-gold-bright);
+  line-height: 1;
+}
+
+.emblem-rule {
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--sp-gold), #ffffff, var(--no-cyan));
+}
+
+.emblem-bot {
+  font-family: var(--font-mono-no);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--no-cyan);
+  line-height: 1;
+}
+
+/* =========================================================
+   REALM 01: SPIRIT PACT (WARM SHRINE LACQUER & BURNISHED GOLD)
+   ========================================================= */
+.realm-spirit {
+  background:
+    radial-gradient(ellipse at 32% 38%, rgba(186, 56, 44, 0.2) 0%, transparent 62%),
+    linear-gradient(155deg, var(--sp-bg-0) 0%, var(--sp-bg-1) 52%, var(--sp-bg-2) 100%);
+  border: 1px solid rgba(201, 56, 46, 0.58);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 42px rgba(10, 4, 8, 0.85),
+    0 12px 34px rgba(0, 0, 0, 0.65);
+}
+
+.realm-spirit:hover,
+.portal-shell[data-focus="spirit"] .realm-spirit {
+  border-color: rgba(216, 171, 84, 0.85);
+  box-shadow:
+    inset 0 0 48px rgba(201, 56, 46, 0.16),
+    0 14px 40px rgba(201, 56, 46, 0.22);
+}
+
+.realm-spirit .realm-inner {
+  padding: 18px 30px 18px 22px;
+}
+
+/* Double-Hairline Gilded Lacquer Inner Frame & Traditional Corner Brackets */
+.shrine-frame {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(216, 171, 84, 0.44);
+  pointer-events: none;
+  z-index: 3;
+  transition: border-color 0.35s ease;
+}
+
+.realm-spirit:hover .shrine-frame {
+  border-color: rgba(242, 207, 131, 0.72);
+}
+
+.shrine-corner {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-color: var(--sp-gold);
+  border-style: solid;
+}
+.shrine-corner::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--sp-vermilion);
+}
+.sc-tl {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.sc-tl::after {
+  top: 3px;
+  left: 3px;
+}
+.sc-tr {
+  top: -1px;
+  right: -1px;
+  border-width: 2px 2px 0 0;
+}
+.sc-tr::after {
+  top: 3px;
+  right: 3px;
+}
+.sc-bl {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 2px 2px;
+}
+.sc-bl::after {
+  bottom: 3px;
+  left: 3px;
+}
+.sc-br {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+.sc-br::after {
+  bottom: 3px;
+  right: 3px;
+}
+
+/* =========================================================
+   REALM 02: NEON OVERCLOCK (OBSIDIAN MATRIX & 8PX CHAMFER)
+   ========================================================= */
+.realm-neon {
+  --chamfer: 10px;
+  background:
+    radial-gradient(ellipse at 34% 40%, rgba(0, 195, 255, 0.16) 0%, transparent 62%),
+    linear-gradient(155deg, var(--no-bg-0) 0%, var(--no-bg-1) 54%, var(--no-bg-2) 100%);
+  clip-path: polygon(
+    var(--chamfer) 0,
+    calc(100% - var(--chamfer)) 0,
+    100% var(--chamfer),
+    100% calc(100% - var(--chamfer)),
+    calc(100% - var(--chamfer)) 100%,
+    var(--chamfer) 100%,
+    0 calc(100% - var(--chamfer)),
+    0 var(--chamfer)
+  );
+  box-shadow: inset 0 0 46px rgba(2, 6, 14, 0.9);
+}
+
+.realm-neon .realm-inner {
+  padding: 18px 22px 18px 30px;
+}
+
+/* Precision Chamfered Octagonal Border & Tactical Amber Ticks */
+.cyber-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  border: 1px solid rgba(0, 240, 255, 0.42);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.cyber-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px),
+    0 8px
+  );
+}
+
+.realm-neon:hover .cyber-frame,
+.portal-shell[data-focus="neon"] .cyber-frame {
+  border-color: rgba(0, 240, 255, 0.86);
+  box-shadow: inset 0 0 26px rgba(0, 240, 255, 0.16);
+}
+
+.cyber-tick {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--no-amber);
+  border-style: solid;
+}
+.ct-tl {
+  top: 5px;
+  left: 5px;
+  border-width: 2px 0 0 2px;
+}
+.ct-tr {
+  top: 5px;
+  right: 5px;
+  border-width: 2px 2px 0 0;
+}
+.ct-bl {
+  bottom: 5px;
+  left: 5px;
+  border-width: 0 0 2px 2px;
+}
+.ct-br {
+  bottom: 5px;
+  right: 5px;
+  border-width: 0 2px 2px 0;
+}
+
+/* =========================================================
+   REALM HEADER TYPOGRAPHY
+   ========================================================= */
+.realm-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.realm-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.realm-index {
+  font-family: var(--font-mono-no);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 2px 8px;
+}
+
+.realm-spirit .realm-index {
+  color: var(--sp-gold-bright);
+  background: rgba(201, 56, 46, 0.22);
+  border-left: 2px solid var(--sp-gold);
+}
+
+.realm-neon .realm-index {
+  color: var(--no-cyan);
+  background: rgba(0, 240, 255, 0.1);
+  border-left: 2px solid var(--no-amber);
+}
+
+.realm-engine {
+  font-family: var(--font-mono-no);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
+}
+
+.realm-spirit .realm-engine {
+  color: var(--sp-muted);
+}
+
+.realm-neon .realm-engine {
+  color: var(--no-muted);
+}
+
+.realm-title-group {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.realm-title {
+  font-size: clamp(24px, 2.3vw, 32px);
+  line-height: 1.12;
+  letter-spacing: 0.06em;
+}
+
+.realm-spirit .realm-title {
+  font-family: var(--font-serif-sp);
+  font-weight: 700;
+  color: var(--sp-ivory);
+  text-shadow: 0 2px 16px rgba(201, 56, 46, 0.45);
+}
+
+.realm-neon .realm-title {
+  font-family: var(--font-sans-clean);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--no-ice);
+  text-shadow: 0 2px 18px rgba(0, 240, 255, 0.36);
+}
+
+.realm-subtitle {
+  font-family: var(--font-mono-no);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+}
+
+.realm-spirit .realm-subtitle {
+  color: var(--sp-gold);
+}
+
+.realm-neon .realm-subtitle {
+  color: var(--no-amber);
+}
+
+.realm-hook {
+  font-size: 12.5px;
+  line-height: 1.45;
+  max-width: 58ch;
+}
+
+.realm-spirit .realm-hook {
+  color: rgba(244, 231, 212, 0.82);
+}
+
+.realm-neon .realm-hook {
+  color: rgba(214, 236, 252, 0.82);
+}
+
+/* =========================================================
+   CENTER SHOWCASE: HERO TRIO + AUTHENTIC COMBAT GLIMPSE
+   ========================================================= */
+.realm-showcase {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-trio-stage {
+  position: relative;
+  height: 236px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 4px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.spirit-trio-stage {
+  background: radial-gradient(
+    ellipse at 50% 62%,
+    rgba(216, 171, 84, 0.15) 0%,
+    rgba(201, 56, 46, 0.08) 48%,
+    rgba(13, 7, 14, 0.25) 100%
+  );
+  border: 1px solid rgba(216, 171, 84, 0.22);
+}
+
+.neon-trio-stage {
+  background: radial-gradient(
+    ellipse at 50% 62%,
+    rgba(0, 240, 255, 0.15) 0%,
+    rgba(14, 58, 108, 0.12) 50%,
+    rgba(4, 7, 16, 0.3) 100%
+  );
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+
+.pedestal-aura {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  width: 82%;
+  height: 44px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.spirit-pedestal {
+  background: radial-gradient(ellipse at center, rgba(216, 171, 84, 0.36) 0%, rgba(201, 56, 46, 0.14) 55%, transparent 75%);
+  border: 1px solid rgba(216, 171, 84, 0.34);
+}
+
+.neon-pedestal {
+  background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.34) 0%, rgba(255, 176, 46, 0.12) 56%, transparent 76%);
+  border: 1px solid rgba(0, 240, 255, 0.42);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.2);
+}
+
+.trio-figures {
+  position: relative;
+  width: 100%;
+  height: 196px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2;
+  transform: translate3d(calc(var(--px) * 7px), calc(var(--py) * 5px), 0);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-figure {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.fig-lead {
+  z-index: 3;
+  margin: 0 -16px;
+}
+
+.fig-lead img {
+  height: 192px;
+}
+
+.fig-flank {
+  z-index: 2;
+  opacity: 0.94;
+}
+
+.fig-flank img {
+  height: 164px;
+}
+
+.neon-trio-stage .fig-lead {
+  margin: 0 -26px;
+}
+
+.neon-trio-stage .fig-lead img {
+  height: 176px;
+}
+
+.neon-trio-stage .fig-flank img {
+  height: 148px;
+}
+
+.realm-spirit .hero-figure img {
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 10px rgba(216, 171, 84, 0.2));
+}
+
+.realm-neon .hero-figure img {
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 12px rgba(0, 240, 255, 0.26));
+}
+
+.realm-panel:hover .fig-lead {
+  transform: translateY(-5px) scale(1.04);
+}
+.realm-panel:hover .fig-left {
+  transform: translateX(-5px) translateY(-2px);
+}
+.realm-panel:hover .fig-right {
+  transform: translateX(5px) translateY(-2px);
+}
+
+.roster-ribbon {
+  position: relative;
+  z-index: 4;
+  width: calc(100% - 12px);
+  height: 24px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.roster-ribbon i {
+  font-style: normal;
+  opacity: 0.45;
+  font-size: 9px;
+}
+
+.spirit-roster {
+  background: rgba(18, 8, 12, 0.84);
+  border-top: 1px solid rgba(216, 171, 84, 0.35);
+  color: var(--sp-muted);
+  font-family: var(--font-serif-sp);
+}
+
+.spirit-roster .lead-tag {
+  color: var(--sp-gold-bright);
+  font-weight: 700;
+}
+
+.neon-roster {
+  background: rgba(4, 11, 24, 0.86);
+  border-top: 1px solid rgba(0, 240, 255, 0.32);
+  color: var(--no-muted);
+  font-family: var(--font-mono-no);
+}
+
+.neon-roster .lead-tag {
+  color: var(--no-cyan);
+  font-weight: 700;
+}
+
+/* Authentic Combat Glimpse Monitor + Mini Telemetry Deck */
+.combat-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.combat-glimpse {
+  position: relative;
+  overflow: hidden;
+  background: #07070d;
+}
+
+.spirit-glimpse {
+  border: 1px solid rgba(216, 171, 84, 0.48);
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+.neon-glimpse {
+  border: 1px solid rgba(0, 240, 255, 0.48);
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+}
+
+.combat-glimpse img {
+  display: block;
+  width: 100%;
+  height: 128px;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.realm-panel:hover .combat-glimpse img {
+  transform: scale(1.05);
+}
+
+.glimpse-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  font-family: var(--font-mono-no);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  background: rgba(8, 8, 14, 0.84);
+  backdrop-filter: blur(4px);
+}
+
+.spirit-glimpse .glimpse-badge {
+  color: var(--sp-gold-bright);
+  border: 1px solid rgba(216, 171, 84, 0.5);
+}
+
+.neon-glimpse .glimpse-badge {
+  color: var(--no-cyan);
+  border: 1px solid rgba(0, 240, 255, 0.5);
+}
+
+.glimpse-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.spirit-glimpse .glimpse-dot {
+  background: #ff4d4d;
+  box-shadow: 0 0 6px #ff4d4d;
+}
+
+.neon-glimpse .glimpse-dot {
+  background: var(--no-cyan);
+  box-shadow: 0 0 6px var(--no-cyan);
+}
+
+.glimpse-caption {
+  padding: 5px 8px;
+  font-size: 10.5px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spirit-glimpse .glimpse-caption {
+  background: rgba(22, 10, 15, 0.94);
+  color: var(--sp-ivory);
+  border-top: 1px solid rgba(216, 171, 84, 0.25);
+}
+
+.neon-glimpse .glimpse-caption {
+  background: rgba(5, 14, 28, 0.94);
+  color: var(--no-ice);
+  border-top: 1px solid rgba(0, 240, 255, 0.25);
+  font-family: var(--font-mono-no);
+}
+
+.mini-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.metric-cell {
+  padding: 6px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  min-width: 0;
+}
+
+.spirit-metrics .metric-cell {
+  background: rgba(24, 11, 16, 0.78);
+  border: 1px solid rgba(216, 171, 84, 0.24);
+  border-radius: 2px;
+}
+
+.neon-metrics .metric-cell {
+  background: rgba(5, 16, 32, 0.78);
+  border: 1px solid rgba(0, 240, 255, 0.24);
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+}
+
+.m-label {
+  font-family: var(--font-mono-no);
+  font-size: 9.5px;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+.m-val {
+  font-family: var(--font-mono-no);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.spirit-metrics .m-val {
+  color: var(--sp-gold-bright);
+}
+
+.neon-metrics .m-val {
+  color: var(--no-cyan);
+}
+
+/* =========================================================
+   FEATURE CHIPS (2x2 ARCHITECTURAL ALIGNED GRID)
+   ========================================================= */
+.feature-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.feature-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  line-height: 1.25;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+@media (min-width: 960px) {
+  .portal-shell[data-focus="spirit"] .realm-neon .feature-chip,
+  .portal-shell[data-focus="neon"] .realm-spirit .feature-chip {
+    font-size: 10.5px;
+    padding: 5px 7px;
+    gap: 5px;
+  }
+
+  .portal-shell[data-focus="spirit"] .realm-neon .cta-url,
+  .portal-shell[data-focus="neon"] .realm-spirit .cta-url {
+    display: none;
+  }
+}
+
+.feature-chip span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spirit-features .feature-chip {
+  background: linear-gradient(90deg, rgba(36, 15, 20, 0.88), rgba(22, 10, 15, 0.76));
+  border: 1px solid rgba(216, 171, 84, 0.3);
+  border-left: 2.5px solid var(--sp-gold);
+  border-radius: 2px;
+  color: var(--sp-ivory);
+}
+
+.spirit-features .chip-mark {
+  color: var(--sp-gold);
+  font-size: 11px;
+  flex: 0 0 auto;
+}
+
+.neon-features .feature-chip {
+  background: linear-gradient(90deg, rgba(7, 24, 46, 0.88), rgba(5, 14, 28, 0.76));
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  border-left: 2.5px solid var(--no-cyan);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+  color: var(--no-ice);
+}
+
+.neon-features .chip-mark {
+  color: var(--no-amber);
+  font-family: var(--font-mono-no);
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+
+/* =========================================================
+   ACTION PLAQUES (BESPOKE REALM LAUNCH CTAs)
+   ========================================================= */
+.cta-row {
+  display: flex;
+  width: 100%;
+}
+
+.cta-plaque {
+  position: relative;
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-decoration: none;
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    filter 0.22s ease;
+}
+
+.cta-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cta-label {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.cta-url {
+  font-family: var(--font-mono-no);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+/* Spirit Pact CTA: Burnished Gold & Vermilion Shrine Plaque */
+.cta-spirit {
+  background: linear-gradient(135deg, #8f221b 0%, #b83227 48%, #c98a35 100%);
+  border: 1px solid var(--sp-gold-bright);
+  border-radius: 4px;
+  color: #fff9ec;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 188, 0.45),
+    0 6px 20px rgba(184, 50, 39, 0.38);
+}
+
+.cta-spirit .cta-label {
+  font-family: var(--font-serif-sp);
+  text-shadow: 0 1px 6px rgba(32, 6, 6, 0.65);
+}
+
+.cta-spirit .cta-seal {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif-sp);
+  font-size: 13px;
+  font-weight: 700;
+  color: #1d0a0c;
+  background: linear-gradient(135deg, #f6d992, #d8ab54);
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.cta-spirit:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.65),
+    0 10px 26px rgba(216, 171, 84, 0.38);
+}
+
+/* Neon Overclock CTA: 8px Chamfered Electric-Cyan Tactical Plaque */
+.cta-neon {
+  background: linear-gradient(135deg, #00d8f5 0%, #00f0ff 56%, #56f8ff 100%);
+  color: #03101f;
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px),
+    0 8px
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 6px 22px rgba(0, 240, 255, 0.32);
+}
+
+.cta-neon .cta-seal {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono-no);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--no-amber);
+  background: #041224;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+}
+
+.cta-neon .cta-url {
+  color: #05223d;
+  font-weight: 600;
+}
+
+.cta-neon:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 10px 28px rgba(0, 240, 255, 0.5);
+}
+
+.cta-plaque:active {
+  transform: translateY(1px);
+}
+
+.cta-plaque:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE CRAFT: TABLET & MOBILE (375x667 ZERO OVERFLOW)
+   ========================================================= */
+@media (max-width: 1140px) {
+  .realm-showcase {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .hero-trio-stage {
+    height: 204px;
+  }
+  .trio-figures {
+    height: 168px;
+  }
+  .fig-lead img {
+    height: 164px;
+  }
+  .fig-flank img {
+    height: 140px;
+  }
+}
+
+@media (max-width: 959px) {
+  .masthead {
+    height: auto;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .masthead-brand {
+    flex: 1 1 auto;
+  }
+
+  .masthead-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .telemetry-strip {
+    flex-wrap: wrap;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .telemetry-pill {
+    height: 24px;
+    padding: 0 7px;
+    font-size: 10px;
+  }
+
+  .realms-stage {
+    flex-direction: column;
+    padding: 10px 10px 22px;
+    gap: 0;
+  }
+
+  .realm-spirit .realm-inner,
+  .realm-neon .realm-inner {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .dimensional-seam {
+    flex: 0 0 34px;
+    width: 100%;
+  }
+
+  .seam-beam {
+    width: 96%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      #d8ab54 18%,
+      #ffffff 50%,
+      #00f0ff 82%,
+      transparent 100%
+    );
+  }
+
+  .seam-emblem {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-zh {
+    font-size: 15px;
+  }
+  .brand-en {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+  .brand-sub {
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+    color: rgba(235, 236, 246, 0.78);
+  }
+
+  /* Keep masthead ultra-clean on 375px width */
+  .masthead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .masthead-controls {
+    display: contents;
+  }
+
+  .lang-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    height: 32px;
+    padding: 0 10px;
+  }
+
+  .telemetry-strip {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .realm-title-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .realm-title {
+    font-size: 23px;
+  }
+
+  .realm-subtitle {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .feature-chip {
+    white-space: normal;
+    font-size: 12px;
+  }
+
+  .realm-neon .realm-inner {
+    padding-bottom: 20px;
+  }
+
+  .cta-plaque {
+    min-height: 52px;
+    padding: 10px 14px;
+  }
+
+  .cta-url {
+    display: none;
+  }
+}
