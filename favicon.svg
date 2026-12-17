@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="spBg" x1="0" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1a0b12"/>
+      <stop offset="1" stop-color="#2b1218"/>
+    </linearGradient>
+    <linearGradient id="noBg" x1="32" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#040814"/>
+      <stop offset="1" stop-color="#081c36"/>
+    </linearGradient>
+  </defs>
+  <!-- Left Realm: Shrine Lacquer & Gold -->
+  <path d="M10 4 H31 V60 H10 L4 54 V10 Z" fill="url(#spBg)" stroke="#d8ab54" stroke-width="2"/>
+  <path d="M13 19 H27 M15 24 H25 M18 19 V45 M24 24 V45" stroke="#d8ab54" stroke-width="2.2" stroke-linecap="square"/>
+  <circle cx="21" cy="13" r="2.2" fill="#c9382e"/>
+  <!-- Right Realm: Cyber Obsidian & Electric Cyan -->
+  <path d="M33 4 H54 L60 10 V54 L54 60 H33 Z" fill="url(#noBg)" stroke="#00f0ff" stroke-width="2"/>
+  <polygon points="45,16 54,25 54,39 45,48 37,40 37,24" fill="none" stroke="#00f0ff" stroke-width="2.2"/>
+  <circle cx="45" cy="32" r="3.5" fill="#ffb02e"/>
+  <!-- Dimensional Rift Seam -->
+  <line x1="32" y1="2" x2="32" y2="62" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.85"/>
+</svg>
